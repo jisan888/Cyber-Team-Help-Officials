@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Team Help</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:monospace;
+  background:black;
+  color:#00ff99;
+  overflow-x:hidden;
+}
+
+/* MATRIX BACKGROUND */
+canvas{
+  position:fixed;
+  top:0;left:0;
+  z-index:-1;
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:80px 20px;
+}
+h1{
+  font-size:3em;
+  text-shadow:0 0 20px #00ff99;
+}
+.typing{
+  font-size:1.2em;
+  white-space:nowrap;
+  overflow:hidden;
+  border-right:2px solid #00ff99;
+  animation:blink .8s infinite;
+}
+@keyframes blink{
+  50%{border-color:transparent;}
+}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  padding:12px 28px;
+  background:#ffd700;
+  color:black;
+  text-decoration:none;
+  font-weight:bold;
+  margin-top:20px;
+  border-radius:5px;
+  box-shadow:0 0 15px #b886ff;
+  transition:.3s;
+}
+.btn:hover{
+  background:#b886ff;
+  box-shadow:0 0 25px #ffd700;
+}
+
+/* SECTIONS */
+.section{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 15px;
+}
+.box{
+  border:1px solid rgba(190,120,255,0.45);
+  padding:25px;
+  box-shadow:0 0 20px rgba(170,90,255,0.45);
+  backdrop-filter:blur(8px);
+  border-radius:14px;
+}
+
+/* SERVICES VIP STYLE (Purple + Gold) */
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:28px;
+}
+.card{
+  position:relative;
+  padding:22px;
+  color:#f4eaff;
+  background:rgba(130,60,255,0.10);
+  backdrop-filter:blur(8px);
+  border-radius:14px;
+  border:1px solid rgba(190,120,255,0.45);
+  box-shadow:0 0 16px rgba(170,90,255,0.45);
+  transition:all .35s ease;
+}
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:
+    0 0 28px rgba(190,120,255,.9),
+    0 0 50px rgba(255,215,0,.6);
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+  opacity:.7;
+}
+
+/* FLOAT ANIMATION */
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+  100%{transform:translateY(0)}
+}
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header>
+  <h1>CYBER TEAM HELP</h1>
+  <div class="typing">CEO: Nazmul Ahmed | We Are Best Solution</div>
+  <br>
+  <a class="btn" href="https://wa.me/8801701953633" target="_blank">WhatsApp Contact</a>
+</header>
+
+<div class="section box">
+  <h2>👨‍💻 About Us</h2>
+  <p>Professional cyber support & digital security assistance with legal guidance.</p>
+</div>
+
+<div class="section">
+  <h2>🛡 Our Cyber Services</h2>
+  <div class="services">
+    <div class="card">Facebook Account Recovery Support</div>
+    <div class="card">Disabled Account Reactivation Help</div>
+    <div class="card">Facebook Page & Group Support</div>
+    <div class="card">Gmail & Instagram Recovery Assistance</div>
+    <div class="card">WhatsApp & IMO Restore Support</div>
+    <div class="card">Free Fire ID Recovery Support</div>
+    <div class="card">Locked / Suspended Account Guidance</div>
+    <div class="card">Two-Factor Security Setup</div>
+    <div class="card">Cyber Awareness & Online Safety</div>
+  </div>
+</div>
+
+<footer>
+© 2025 Cyber Team Help | CEO: Nazmul Ahmed | Secure • Legal • Professional | WhatsApp: 01701953633
+</footer>
+
+<script>
+/* MATRIX EFFECT */
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const letters="01";
+const fontSize=14;
+const columns=canvas.width/fontSize;
+const drops=[];
+for(let x=0;x<columns;x++)drops[x]=1;
+
+function draw(){
+  ctx.fillStyle="rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#00ff99";
+  ctx.font=fontSize+"px monospace";
+  for(let i=0;i<drops.length;i++){
+    const text=letters.charAt(Math.floor(Math.random()*letters.length));
+    ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+    if(drops[i]*fontSize>canvas.height && Math.random()>0.975){
+      drops[i]=0;
+    }
+    drops[i]++;
+  }
+}
+setInterval(draw,33);
+</script>
+
+</body>
+</html>
